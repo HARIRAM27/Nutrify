@@ -1,0 +1,57 @@
+1. Decide the No of Roles
+        User 
+        admin
+
+2. Decide the Routes for Each User
+
+        /Register
+        /Login
+        /Track/:id -----> To track a specific food item Eaten
+        /Track/:date -----> Show me the food I have eaten on a specific date 
+        /Foods -----> All food items in database
+        /Foods/:name -----> search for a specific food item 
+        /Addfood -----> add the food data in my eatenfoods database 
+        /users -----> To get all users in the response (admin only)
+
+3. Deciding the methods for Each Routes
+
+        /Register ---> Post ----> Store the user Data in DB 
+        /Login ---> Post -----> Validate a user 
+        /Addfood ----> Post ----> To add food items I have eaten 
+        /Track/:id ----> Get ------> Show me a specific food item I have eaten
+        /Track/:date ----> Get -----> Get data of eaten food on a mentioned date 
+        /Foods ---> Get -----> Show me all the food items in the database
+        /Foods/:name ----> Get -----> Get a specific food item 
+        /users ---> Get -----> Get all users (admin only)
+
+4. Deciding Security
+
+        1. For Register and login Routes, we will use JWT Authentication.
+        2. For all other routes, we will use the JWT Token to validate the user.
+
+5. Deciding the Database Collections
+
+        1.Users Collection ----> to store the user data
+        2.EatenFoods Collection ----> to store the food items eaten by the user
+        3.Foods Collection ----> to store the food items in the database
+
+        1. Users Collection
+            - name
+            - email
+            - password
+            - createdAt
+            - updatedAt
+
+        2. EatenFoods Collection
+            - userId (Reference to Users Collection)
+            - foodName
+            - calories
+            - dateEaten
+            - createdAt
+            - updatedAt
+
+        3. Foods Collection
+            - name
+            - calories
+            - createdAt
+            - updatedAt
