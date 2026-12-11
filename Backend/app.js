@@ -13,7 +13,7 @@ const app = express();
 // Applying middleware and security to all routes
 app.use(express.json());
 app.use(helmet());
-app.use(cors());
+app.use(cors()); 
 
 // Routes
 app.use("/api/users",userRoutes);
