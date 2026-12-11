@@ -99,6 +99,43 @@ export function toBackendDateString(date = new Date()) {
   return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
 }
 
+/**
+ * Formats a Date object as M/D/YYYY (US locale default on Linux/Render).
+ */
+export function toUsDateString(date = new Date()) {
+  const d = new Date(date);
+  return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+}
+
+/**
+ * Checks whether a track record belongs to targetIsoDate (YYYY-MM-DD).
+ * Handles both createdAt timestamps and D/M/YYYY vs M/D/YYYY date strings.
+ */
+export function isTrackOnDate(track, targetIsoDate) {
+  if (!track || !targetIsoDate) return false;
+  if (track.createdAt) {
+    const createdIso = toIsoDateInput(new Date(track.createdAt));
+    if (createdIso === targetIsoDate) return true;
+  }
+  const [y, m, d] = targetIsoDate.split('-').map(Number);
+  const dmy = `${d}/${m}/${y}`;
+  const mdy = `${m}/${d}/${y}`;
+  return track.date === dmy || track.date === mdy;
+}
+
+/**
+ * Merges two track arrays and deduplicates by _id.
+ */
+export function mergeTracksUnique(primary = [], secondary = []) {
+  const seen = new Map();
+  for (const item of [...primary, ...secondary]) {
+    if (item?._id && !seen.has(item._id)) {
+      seen.set(item._id, item);
+    }
+  }
+  return Array.from(seen.values());
+}
+
 export function formatReadableDate(date = new Date()) {
   return new Date(date).toLocaleDateString('en-US', {
     weekday: 'long',

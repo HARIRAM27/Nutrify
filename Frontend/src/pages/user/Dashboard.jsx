@@ -22,6 +22,8 @@ import {
   buildFoodMap,
   formatReadableDate,
   getTimeGreeting,
+  isTrackOnDate,
+  mergeTracksUnique,
   roundNum,
   toIsoDateInput,
 } from '../../utils/nutrition';
@@ -60,7 +62,8 @@ export function Dashboard() {
       ]);
       setFoods(foodsData);
       setAllTracks(myTracksData);
-      setTodayTracks(todayData);
+      const matchedFromAll = myTracksData.filter((t) => isTrackOnDate(t, todayIso));
+      setTodayTracks(mergeTracksUnique(todayData, matchedFromAll));
     } catch (err) {
       setError(getApiErrorMessage(err, 'Unable to load dashboard data.'));
     } finally {

@@ -21,6 +21,8 @@ import {
   buildFoodMap,
   calculateFoodNutrition,
   formatReadableDate,
+  isTrackOnDate,
+  mergeTracksUnique,
   roundNum,
   toIsoDateInput,
 } from '../../utils/nutrition';
@@ -58,12 +60,14 @@ export function DailyTrack() {
       setLoading(true);
       setError('');
       try {
-        const [dailyData, foodsData] = await Promise.all([
+        const [dailyData, allTracksData, foodsData] = await Promise.all([
           trackService.getMyTracksByDate(user.id, activeDate),
+          trackService.getMyTracks(user.id),
           foodService.getAllFoods(),
         ]);
         if (active) {
-          setTracks(dailyData);
+          const matchedFromAll = allTracksData.filter((t) => isTrackOnDate(t, activeDate));
+          setTracks(mergeTracksUnique(dailyData, matchedFromAll));
           setFoods(foodsData);
         }
       } catch (err) {
