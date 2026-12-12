@@ -13,6 +13,7 @@ import {
 import { foodService } from '../../services/foodService';
 import { getApiErrorMessage } from '../../services/api';
 import { roundNum } from '../../utils/nutrition';
+import { useTheme } from '../../context/ThemeContext';
 import CardSwap, { Card } from '../../components/reactbits/CardSwap';
 import { CardSkeleton } from '../../components/common/Loader';
 import EmptyState from '../../components/common/EmptyState';
@@ -23,6 +24,7 @@ const FALLBACK_FOOD_IMG =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70';
 
 export function Foods() {
+  const { isDark } = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const swapRef = useRef(null);
@@ -297,7 +299,7 @@ export function Foods() {
               autoplay
               pauseOnHover
               draggable
-              theme="light"
+              theme={isDark ? 'dark' : 'light'}
               onChange={(idx) => setActiveIndex(idx)}
             >
               {filteredFoods.map((food) => {

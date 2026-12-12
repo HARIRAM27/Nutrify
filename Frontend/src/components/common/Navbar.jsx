@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, Calendar, Bell, Leaf } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { formatReadableDate } from '../../utils/nutrition';
+import ThemeToggle from './ThemeToggle';
 
 export function Navbar() {
   const { user, isAdmin } = useAuth();
@@ -54,6 +55,8 @@ export function Navbar() {
           <Calendar size={15} />
           <span>{formatReadableDate(new Date())}</span>
         </div>
+
+        <ThemeToggle />
 
         <div style={{ position: 'relative' }}>
           <button

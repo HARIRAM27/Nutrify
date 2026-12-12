@@ -2,6 +2,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Activity, PieChart, CalendarCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import ThemeToggle from '../components/common/ThemeToggle';
 
 export function Home() {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -12,6 +13,7 @@ export function Home() {
 
   return (
     <div className="landing-page">
+      <ThemeToggle className="floating-theme-toggle" />
       <div className="landing-watermark" aria-hidden="true">
         NUTRIFY
       </div>

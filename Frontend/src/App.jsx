@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import RippleGrid from './components/reactbits/RippleGrid';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -23,14 +24,15 @@ import Users from './pages/admin/Users';
 import AddDish from './pages/admin/AddDish';
 import { toIsoDateInput } from './utils/nutrition';
 
-export function App() {
+function AppRoutes() {
   const todayIso = toIsoDateInput(new Date());
+  const { isDark } = useTheme();
 
   return (
     <BrowserRouter>
       <div className="global-ripple-bg" aria-hidden="true">
         <RippleGrid
-          color="#C53030"
+          color={isDark ? '#ef4444' : '#C53030'}
           variant="lines"
           cellSize={48}
           lineWidth={1}
@@ -43,11 +45,11 @@ export function App() {
           tilt={0}
           rotation={0}
           fade={0.5}
-          opacity={0.42}
+          opacity={isDark ? 0.35 : 0.42}
           mouseInteraction
           clickRipple
           intro
-          lightMode
+          lightMode={!isDark}
         />
       </div>
       <AuthProvider>
@@ -86,6 +88,14 @@ export function App() {
         </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <AppRoutes />
+    </ThemeProvider>
   );
 }
 

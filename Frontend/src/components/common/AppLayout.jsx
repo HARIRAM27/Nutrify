@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { useTheme } from '../../context/ThemeContext';
 import { toIsoDateInput } from '../../utils/nutrition';
 import StaggeredMenu from '../reactbits/StaggeredMenu';
 import Navbar from './Navbar';
@@ -8,6 +9,7 @@ import Footer from './Footer';
 
 export function AppLayout() {
   const { isAdmin, logout } = useAuth();
+  const { isDark } = useTheme();
   const navigate = useNavigate();
   const todayIso = toIsoDateInput(new Date());
 
@@ -49,8 +51,8 @@ export function AppLayout() {
         displaySocials={false}
         displayItemNumbering={true}
         hideLogo={true}
-        menuButtonColor="#172B24"
-        openMenuButtonColor="#172B24"
+        menuButtonColor={isDark ? '#f3f6f4' : '#9b1c1c'}
+        openMenuButtonColor={isDark ? '#f3f6f4' : '#9b1c1c'}
         changeMenuColorOnOpen={true}
         colors={['#FEE2E2', '#C53030', '#15803D']}
         accentColor="#C53030"

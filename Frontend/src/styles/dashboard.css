@@ -134,6 +134,10 @@
   z-index: 100;
 }
 
+:root[data-theme='dark'] .top-navbar {
+  background: rgba(21, 27, 24, 0.85);
+}
+
 .navbar-left {
   display: flex;
   align-items: center;

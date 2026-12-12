@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTheme } from '../../context/ThemeContext';
 import PixelCard from '../reactbits/PixelCard';
 
 export function AnimatedNumber({ value = 0, decimals = 0, suffix = '' }) {
@@ -46,6 +47,7 @@ export function StatCard({
   decimals = 0,
   delay = 0,
 }) {
+  const { isDark } = useTheme();
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -71,7 +73,7 @@ export function StatCard({
         clickPulse
         intro
         introDelay={delay * 1000}
-        theme="light"
+        theme={isDark ? 'dark' : 'light'}
         className="stat-pixel-card"
       >
         <div className="stat-card-inner">

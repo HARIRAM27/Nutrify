@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { User, Mail, Lock, Leaf, AlertCircle, UserPlus } from 'lucide-react';
+import { User, Mail, Lock, Leaf, AlertCircle, UserPlus, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../context/ToastContext';
 import { getApiErrorMessage } from '../../services/api';
+import ThemeToggle from '../../components/common/ThemeToggle';
 
 export function Register() {
   const { isAuthenticated, isAdmin, register } = useAuth();
@@ -20,6 +21,7 @@ export function Register() {
     weight: '',
   });
   const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -79,8 +81,10 @@ export function Register() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-brand-panel">
+    <>
+      <ThemeToggle className="floating-theme-toggle" />
+      <div className="auth-page">
+        <div className="auth-brand-panel">
         <Link to="/" className="brand-logo" style={{ color: '#ffffff' }}>
           <span className="brand-mark" style={{ background: 'rgba(255,255,255,0.2)' }}>
             <Leaf size={20} />
@@ -161,16 +165,25 @@ export function Register() {
               <label className="form-label" htmlFor="reg-password">
                 Password (min. 8 characters)
               </label>
-              <div className="input-with-icon">
+              <div className="input-with-icon input-with-icon-right">
                 <Lock size={17} className="input-icon-left" />
                 <input
                   id="reg-password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   className={`form-input ${errors.password ? 'form-input-error' : ''}`}
                   placeholder="Create a strong password"
                   value={form.password}
                   onChange={handleChange('password')}
                 />
+                <button
+                  type="button"
+                  className="input-action-right"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
               {errors.password && <span className="form-error">{errors.password}</span>}
             </div>
@@ -237,6 +250,7 @@ export function Register() {
         </motion.div>
       </div>
     </div>
+    </>
   );
 }
 

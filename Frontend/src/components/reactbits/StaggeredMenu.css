@@ -147,6 +147,10 @@
   pointer-events: auto;
 }
 
+:root[data-theme='dark'] .staggered-menu-panel {
+  background: rgba(21, 27, 24, 0.96);
+}
+
 [data-position='left'] .staggered-menu-panel {
   right: auto;
   left: 0;
